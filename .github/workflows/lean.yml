@@ -1,0 +1,23 @@
+name: Lean
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: false
+          build: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Fetch the compiled mathlib imports
+        run: lake exe cache get
+      - name: Build the project
+        run: lake build
+      - name: Check proof dependencies
+        run: lake env lean -DwarningAsError=true scripts/CheckAxioms.lean

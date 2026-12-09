@@ -1,0 +1,14 @@
+The dependency manifest (lake-manifest.json) is adapted from the
+isp-hilbert-spaces project, Copyright 2026 Anthropic, PBC, released under
+the Apache License, Version 2.0. The root package name was changed, and Lake later regenerated the manifest
+with the pinned upstream project as an additional dependency.
+Upstream revision: 6bb031d7ecd6f25331359cd20e5d4333f389da9b
+https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces
+
+The dyadic finite step adapts the proof of Minimal/Lemma2.lean from the
+same revision. The signed tower adapts Minimal/Construction.lean. Both
+files retain the upstream copyright and license notice. CompatibleOperators.lean
+adapts the pointwise limit argument from Minimal/Limit.lean under the same license.
+
+Lake fetches mathlib and its dependencies separately. Their licenses and
+notices are distributed with their respective packages.

@@ -1,0 +1,19 @@
+name = "invariant-projections-lean"
+defaultTargets = ["InvariantProjections"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "InvariantProjections"
+
+[[require]]
+name = "isp-hilbert-spaces"
+git = "https://github.com/anthropics/formal-math"
+rev = "6bb031d7ecd6f25331359cd20e5d4333f389da9b"
+subDir = "isp-hilbert-spaces"
